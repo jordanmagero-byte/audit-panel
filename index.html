@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MYGA Retentions — June 2026 Bond Intelligence Report</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #1B2A4A;
+      --deep:   #0d1b35;
+      --blue:   #1a7fe8;
+      --lite:   #4da3ff;
+      --green:  #4ec97a;
+      --amber:  #f5a623;
+      --bg:     #eef1f7;
+      --card:   #ffffff;
+      --border: #dde6f5;
+      --muted:  #9ca3af;
+      --text:   #374151;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--navy);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* ═══════════════════════════════════════
+       TOP HEADER BAR
+    ═══════════════════════════════════════ */
+    .top-bar {
+      background: var(--navy);
+      padding: 0 40px;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+    }
+    .top-bar-left { display: flex; align-items: baseline; gap: 10px; }
+    .top-logo {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 5px;
+      color: #fff;
+      text-transform: uppercase;
+    }
+    .top-sub {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: rgba(255,255,255,0.35);
+      text-transform: uppercase;
+    }
+    .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .top-badge {
+      background: rgba(77,163,255,0.18);
+      border: 1px solid rgba(77,163,255,0.4);
+      color: var(--lite);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+    }
+    .top-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      display: inline-block;
+      margin-right: 6px;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; }
+      50%      { opacity: 0.4; }
+    }
+
+    /* ═══════════════════════════════════════
+       PAGE WRAPPER
+    ═══════════════════════════════════════ */
+    .wrapper {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 36px 40px 56px;
+    }
+
+    /* ═══════════════════════════════════════
+       PAGE TITLE ROW
+    ═══════════════════════════════════════ */
+    .page-title-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 30px;
+    }
+    .page-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--blue);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .page-title {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+    .page-title span { color: var(--blue); }
+    .page-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 6px;
+      max-width: 560px;
+      line-height: 1.65;
+    }
+    .report-date {
+      text-align: right;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+    .report-date strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    /* ═══════════════════════════════════════
+       STAT CARDS ROW
+    ═══════════════════════════════════════ */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    .stat-card {
+      border-radius: 12px;
+      padding: 26px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .stat-card::after {
+      content: '';
+      position: absolute;
+      right: -20px;
+      bottom: -20px;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+    }
+    .stat-card.navy  { background: var(--navy); }
+    .stat-card.blue  { background: var(--blue); }
+    .stat-card.amber { background: #e8860a; }
+    .stat-card.green { background: #27a85f; }
+
+    .stat-card-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: rgba(255,255,255,0.55);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .stat-card-num {
+      font-size: 44px;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-card-num sup {
+      font-size: 22px;
+      vertical-align: super;
+    }
+    .stat-card-note {
+      font-size: 11px;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* ═══════════════════════════════════════
+       SECTION HEADINGS
+    ═══════════════════════════════════════ */
+    .sec-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .sec-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .sec-eyebrow {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .sec-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--blue);
+      background: #e8f0fe;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    /* ═══════════════════════════════════════
+       TWO-COLUMN CONTENT GRID
+    ═══════════════════════════════════════ */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    /* ═══════════════════════════════════════
+       CARDS (white panels)
+    ═══════════════════════════════════════ */
+    .panel {
+      background: var(--card);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 16px rgba(27,42,74,0.08);
+    }
+    .panel-body { padding: 28px; }
+    .panel-body-sm { padding: 20px 24px; }
+
+    /* ═══════════════════════════════════════
+       LEAD CARDS (inside left panel)
+    ═══════════════════════════════════════ */
+    .leads-list { display: flex; flex-direction: column; gap: 14px; }
+
+    .lead-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: box-shadow .15s;
+    }
+    .lead-card:hover {
+      box-shadow: 0 4px 20px rgba(27,42,74,0.1);
+    }
+    .lead-card-hdr {
+      background: #f7f9ff;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+    .lead-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-right: 10px;
+    }
+    .lead-dev-wrap { display: flex; align-items: center; }
+    .lead-dev {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .lead-ref {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--blue);
+      font-family: 'Courier New', monospace;
+      background: #e8f0fe;
+      padding: 4px 10px;
+      border-radius: 5px;
+    }
+    .lead-body { padding: 16px 18px; }
+    .meta-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1.2fr;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+    .meta-item label {
+      display: block;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+    .meta-item span {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.4;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .chip {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .chip-s38   { background: #dbeafe; color: #1d4ed8; }
+    .chip-s104  { background: #ede9fe; color: #5b21b6; }
+    .chip-s278  { background: #fef3c7; color: #92400e; }
+    .chip-perf  { background: #d1fae5; color: #065f46; }
+    .verify-link {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue);
+      text-decoration: none;
+    }
+    .verify-link:hover { text-decoration: underline; }
+
+    /* ═══════════════════════════════════════
+       RIGHT SIDEBAR PANELS
+    ═══════════════════════════════════════ */
+
+    /* Subscription box */
+    .sub-box {
+      background: var(--navy);
+      border-radius: 12px;
+      padding: 26px;
+      margin-bottom: 20px;
+    }
+    .sub-box-eyebrow {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--lite);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .sub-box-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 18px;
+      line-height: 1.4;
+    }
+    .sub-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .sub-feature:last-child { margin-bottom: 0; }
+    .sub-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: rgba(26,127,232,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 13px;
+      color: var(--lite);
+      font-weight: 700;
+    }
+    .sub-feat-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+    .sub-feat-body {
+      font-size: 11px;
+      color: rgba(255,255,255,0.48);
+      line-height: 1.5;
+    }
+
+    /* Bond type legend */
+    .legend-panel { padding: 22px 24px; }
+    .legend-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .legend-item:last-child { margin-bottom: 0; }
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .legend-dot.s38   { background: #3b82f6; }
+    .legend-dot.s104  { background: #8b5cf6; }
+    .legend-dot.s278  { background: #f59e0b; }
+    .legend-dot.perf  { background: #10b981; }
+    .legend-lbl {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      flex: 1;
+    }
+    .legend-desc {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .legend-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 12px 0;
+    }
+
+    /* ═══════════════════════════════════════
+       HERO BAND
+    ═══════════════════════════════════════ */
+    .hero-band {
+      background: var(--deep);
+      border-radius: 12px;
+      padding: 32px 36px;
+      margin-bottom: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .hero-band-left { max-width: 640px; }
+    .hero-band h2 {
+      font-size: 22px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+    .hero-band h2 span { color: var(--lite); }
+    .hero-band p {
+      font-size: 13px;
+      color: rgba(255,255,255,0.58);
+      line-height: 1.7;
+    }
+    .hero-band-right {
+      flex-shrink: 0;
+      text-align: center;
+    }
+    .hero-accent {
+      width: 4px;
+      align-self: stretch;
+      background: var(--blue);
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    /* ═══════════════════════════════════════
+       CTA FULL-WIDTH BAR
+    ═══════════════════════════════════════ */
+    .cta-full {
+      background: #f0f5ff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 24px;
+    }
+    .cta-full-label {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .cta-full-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .cta-buttons { display: flex; gap: 14px; flex-shrink: 0; }
+    .btn-cta {
+      border-radius: 8px;
+      padding: 14px 24px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      cursor: default;
+    }
+    .btn-cta-dark {
+      background: var(--navy);
+      color: #fff;
+      min-width: 180px;
+    }
+    .btn-cta-dark span { color: var(--lite); }
+    .btn-cta-light {
+      background: #fff;
+      border: 1px solid var(--navy);
+      color: var(--navy);
+      min-width: 200px;
+    }
+    .btn-cta-light span { color: var(--blue); display: block; }
+    .btn-cta-phone {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--navy);
+    }
+    .btn-cta-sub {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* ═══════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════ */
+    .footer {
+      margin-top: 40px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer-logo {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 4px;
+      color: var(--navy);
+      text-transform: uppercase;
+    }
+    .footer-tagline {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .footer-right {
+      text-align: right;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+    .footer-right a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    /* ═══════════════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════════════ */
+    @media (max-width: 1100px) {
+      .content-grid { grid-template-columns: 1fr; }
+      .content-grid > .sidebar { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+      .sub-box { margin-bottom: 0; }
+    }
+    @media (max-width: 900px) {
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .wrapper { padding: 24px 20px 40px; }
+      .hero-band { flex-direction: column; }
+      .hero-band-right { display: none; }
+      .cta-full { flex-direction: column; align-items: flex-start; }
+      .cta-buttons { width: 100%; flex-direction: column; }
+      .btn-cta { width: 100%; }
+    }
+    @media (max-width: 600px) {
+      .stats-row { grid-template-columns: 1fr 1fr; }
+      .meta-row { grid-template-columns: 1fr 1fr; }
+      .lead-card-hdr { flex-direction: column; align-items: flex-start; gap: 6px; }
+      .page-title { font-size: 24px; }
+      .page-title-row { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .content-grid > .sidebar { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER BAR -->
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <span class="top-logo">MYGA</span>
+      <span class="top-sub">Retentions Limited</span>
+    </div>
+    <div class="top-bar-right">
+      <span class="top-badge"><span class="top-dot"></span>Live Report &#x2014; June 2026</span>
+    </div>
+  </div>
+
+  <div class="wrapper">
+
+    <!-- PAGE TITLE ROW -->
+    <div class="page-title-row">
+      <div>
+        <p class="page-eyebrow">Bond Intelligence Dashboard</p>
+        <h1 class="page-title">June 2026 <span>Intelligence Report</span></h1>
+        <p class="page-sub">Verified planning approvals identifying mandatory S38, S104, S278, and Performance Bond requirements — captured at the point of LPA decision, 3–6 weeks before developer enquiries reach underwriters.</p>
+      </div>
+      <div class="report-date">
+        <strong>June 2026</strong>
+        Monthly Batch<br>
+        retention@mygaretention.com<br>
+        Co. No. 17122829
+      </div>
+    </div>
+
+    <!-- STAT CARDS -->
+    <div class="stats-row">
+      <div class="stat-card navy">
+        <div class="stat-card-label">Leads in Batch</div>
+        <div class="stat-card-num">15</div>
+        <div class="stat-card-note">June 2026 verified approvals</div>
+      </div>
+      <div class="stat-card blue">
+        <div class="stat-card-label">Named Developers</div>
+        <div class="stat-card-num">12</div>
+        <div class="stat-card-note">Major UK housebuilders</div>
+      </div>
+      <div class="stat-card amber">
+        <div class="stat-card-label">Units in Pipeline</div>
+        <div class="stat-card-num">6,250<sup>+</sup></div>
+        <div class="stat-card-note">Across England &amp; Scotland</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-card-label">Bond Types Tracked</div>
+        <div class="stat-card-num">4</div>
+        <div class="stat-card-note">S38 · S104 · S278 · Performance</div>
+      </div>
+    </div>
+
+    <!-- HERO BAND -->
+    <div class="hero-band">
+      <div class="hero-accent"></div>
+      <div class="hero-band-left">
+        <h2>You see bond enquiries when developers call.<br><span>We see them the day planning is approved.</span></h2>
+        <p>The gap between LPA approval and your first developer call is 3–6 weeks. MYGA captures the bond trigger at day zero — giving your underwriters first-mover advantage on every qualifying scheme in the batch.</p>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT GRID -->
+    <div class="content-grid">
+
+      <!-- LEFT: LEAD CARDS -->
+      <div>
+        <div class="sec-header">
+          <div>
+            <p class="sec-eyebrow">Complimentary Sample &#x2014; No Obligation</p>
+            <p class="sec-title">5 verified planning approvals</p>
+          </div>
+          <span class="sec-badge">June 2026 Batch</span>
+        </div>
+
+        <div class="leads-list">
+
+          <!-- Lead 1 -->
+          <div class="lead-card">
+            <div class="lead-card-hdr">
+              <div class="lead-dev-wrap">
+                <div class="lead-num">1</div>
+                <span class="lead-dev">Yorkstone Homes Ltd</span>
+              </div>
+              <span class="lead-ref">26/00905/FU</span>
+            </div>
+            <div class="lead-body">
+              <div class="meta-row">
+                <div class="meta-item">
+                  <label>Site Address</label>
+                  <span>Former Allotments, Bruntcliffe Rd, Morley, Leeds LS27</span>
+                </div>
+                <div class="meta-item">
+                  <label>Approval Date</label>
+                  <span>08 Jun 2026</span>
+                </div>
+                <div class="meta-item">
+                  <label>Units / LPA</label>
+                  <span>45 units &#x2014; Leeds City Council</span>
+                </div>
+              </div>
+              <div class="chips">
+                <span class="chip chip-s38">S38 Road Bond</span>
+                <span class="chip chip-s104">S104 Sewer Bond</span>
+              </div>
+              <a class="verify-link" href="https://publicaccess.leeds.gov.uk/online-applications/search.do?action=simple&searchType=Application" target="_blank" rel="noopener">Verify on Leeds Planning Portal &#x2192;</a>
+            </div>
+          </div>
+
+          <!-- Lead 2 -->
+          <div class="lead-card">
+            <div class="lead-card-hdr">
+              <div class="lead-dev-wrap">
+                <div class="lead-num">2</div>
+                <span class="lead-dev">Persimmon Homes</span>
+              </div>
+              <span class="lead-ref">25/01941/FU</span>
+            </div>
+            <div class="lead-body">
+              <div class="meta-row">
+                <div class="meta-item">
+                  <label>Site Address</label>
+                  <span>Sandbeck Lane at Swinnow Park, Wetherby, Leeds</span>
+                </div>
+                <div class="meta-item">
+                  <label>Approval Date</label>
+                  <span>2025</span>
+                </div>
+                <div class="meta-item">
+                  <label>Units / LPA</label>
+                  <span>129 units &#x2014; Leeds City Council</span>
+                </div>
+              </div>
+              <div class="chips">
+                <span class="chip chip-s38">S38 Road Bond</span>
+                <span class="chip chip-s104">S104 Sewer Bond</span>
+              </div>
+              <a class="verify-link" href="https://publicaccess.leeds.gov.uk/online-applications/search.do?action=simple&searchType=Application" target="_blank" rel="noopener">Verify on Leeds Planning Portal &#x2192;</a>
+            </div>
+          </div>
+
+          <!-- Lead 3 -->
+          <div class="lead-card">
+            <div class="lead-card-hdr">
+              <div class="lead-dev-wrap">
+                <div class="lead-num">3</div>
+                <span class="lead-dev">Countrylarge (Canal Mills) Ltd</span>
+              </div>
+              <span class="lead-ref">25/03130/FU</span>
+            </div>
+            <div class="lead-body">
+              <div class="meta-row">
+                <div class="meta-item">
+                  <label>Site Address</label>
+                  <span>Canal Mills, Brandon Street, Armley, Leeds LS12</span>
+                </div>
+                <div class="meta-item">
+                  <label>Approval Date</label>
+                  <span>2025</span>
+                </div>
+                <div class="meta-item">
+                  <label>Units / LPA</label>
+                  <span>102 units &#x2014; Leeds City Council</span>
+                </div>
+              </div>
+              <div class="chips">
+                <span class="chip chip-s38">S38 Road Bond</span>
+                <span class="chip chip-s104">S104 Sewer Bond</span>
+              </div>
+              <a class="verify-link" href="https://publicaccess.leeds.gov.uk/online-applications/search.do?action=simple&searchType=Application" target="_blank" rel="noopener">Verify on Leeds Planning Portal &#x2192;</a>
+            </div>
+          </div>
+
+          <!-- Lead 4 -->
+          <div class="lead-card">
+            <div class="lead-card-hdr">
+              <div class="lead-dev-wrap">
+                <div class="lead-num">4</div>
+                <span class="lead-dev">Avant Homes</span>
+              </div>
+              <span class="lead-ref">25/06287/FU</span>
+            </div>
+            <div class="lead-body">
+              <div class="meta-row">
+                <div class="meta-item">
+                  <label>Site Address</label>
+                  <span>Chevin Park Final Phase, Former High Royds Hospital, Menston, Leeds</span>
+                </div>
+                <div class="meta-item">
+                  <label>Approval Date</label>
+                  <span>2025 / 2026</span>
+                </div>
+                <div class="meta-item">
+                  <label>Units / LPA</label>
+                  <span>71 units &#x2014; Leeds City Council</span>
+                </div>
+              </div>
+              <div class="chips">
+                <span class="chip chip-s38">S38 Road Bond</span>
+                <span class="chip chip-s104">S104 Sewer Bond</span>
+              </div>
+              <a class="verify-link" href="https://publicaccess.leeds.gov.uk/online-applications/search.do?action=simple&searchType=Application" target="_blank" rel="noopener">Verify on Leeds Planning Portal &#x2192;</a>
+            </div>
+          </div>
+
+          <!-- Lead 5 -->
+          <div class="lead-card">
+            <div class="lead-card-hdr">
+              <div class="lead-dev-wrap">
+                <div class="lead-num">5</div>
+                <span class="lead-dev">Taylor Wimpey East Anglia</span>
+              </div>
+              <span class="lead-ref">25/02100/REM</span>
+            </div>
+            <div class="lead-body">
+              <div class="meta-row">
+                <div class="meta-item">
+                  <label>Site Address</label>
+                  <span>Alconbury Weald, off former RAF Alconbury, Huntingdon PE28</span>
+                </div>
+                <div class="meta-item">
+                  <label>Approval Date</label>
+                  <span>May 2026</span>
+                </div>
+                <div class="meta-item">
+                  <label>Units / LPA</label>
+                  <span>272 units &#x2014; Huntingdonshire DC</span>
+                </div>
+              </div>
+              <div class="chips">
+                <span class="chip chip-s38">S38 Road Bond</span>
+                <span class="chip chip-s104">S104 Sewer Bond</span>
+                <span class="chip chip-s278">S278 Highway Works</span>
+              </div>
+              <a class="verify-link" href="https://public.huntingdonshire.gov.uk/online-applications/search.do?action=simple&searchType=Application" target="_blank" rel="noopener">Verify on Huntingdonshire Planning Portal &#x2192;</a>
+            </div>
+          </div>
+
+        </div><!-- /leads-list -->
+
+        <p style="font-size:11px;color:var(--muted);margin-top:18px;line-height:1.7;">
+          Each planning reference is verifiable on the relevant LPA portal in under 30 seconds. A full subscription delivers 15 verified leads per month, exclusive to your firm.
+        </p>
+      </div><!-- /left -->
+
+      <!-- RIGHT SIDEBAR -->
+      <div class="sidebar">
+
+        <!-- Subscription features -->
+        <div class="sub-box">
+          <p class="sub-box-eyebrow">Monthly Subscription</p>
+          <p class="sub-box-title">What every batch delivers</p>
+
+          <div class="sub-feature">
+            <div class="sub-icon">15</div>
+            <div>
+              <p class="sub-feat-title">15 verified approvals / month</p>
+              <p class="sub-feat-body">Live LPA decisions, not historical data. Cross-checked before delivery.</p>
+            </div>
+          </div>
+          <div class="sub-feature">
+            <div class="sub-icon">&#10003;</div>
+            <div>
+              <p class="sub-feat-title">Bond type pre-identified</p>
+              <p class="sub-feat-body">S38, S104, S278, and Performance Bond triggers flagged on every record.</p>
+            </div>
+          </div>
+          <div class="sub-feature">
+            <div class="sub-icon">&#9632;</div>
+            <div>
+              <p class="sub-feat-title">Exclusive to your firm</p>
+              <p class="sub-feat-body">Not circulated to other underwriters in your market. First-mover on every lead.</p>
+            </div>
+          </div>
+          <div class="sub-feature">
+            <div class="sub-icon">&#8635;</div>
+            <div>
+              <p class="sub-feat-title">Verification guarantee</p>
+              <p class="sub-feat-body">Any lead that fails your check is replaced at no charge in the next batch.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bond type legend -->
+        <div class="panel">
+          <div class="legend-panel">
+            <p class="legend-title">Bond Types in This Batch</p>
+            <div class="legend-item">
+              <div class="legend-dot s38"></div>
+              <span class="legend-lbl">S38</span>
+              <span class="legend-desc">Road adoption bond</span>
+            </div>
+            <div class="legend-divider"></div>
+            <div class="legend-item">
+              <div class="legend-dot s104"></div>
+              <span class="legend-lbl">S104</span>
+              <span class="legend-desc">Sewer adoption bond</span>
+            </div>
+            <div class="legend-divider"></div>
+            <div class="legend-item">
+              <div class="legend-dot s278"></div>
+              <span class="legend-lbl">S278</span>
+              <span class="legend-desc">Highway works bond</span>
+            </div>
+            <div class="legend-divider"></div>
+            <div class="legend-item">
+              <div class="legend-dot perf"></div>
+              <span class="legend-lbl">Performance</span>
+              <span class="legend-desc">Contractual performance bond</span>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /sidebar -->
+    </div><!-- /content-grid -->
+
+    <!-- FULL-WIDTH CTA BAR -->
+    <div class="cta-full">
+      <div>
+        <p class="cta-full-label">Two ways to respond</p>
+        <p class="cta-full-sub">Reply directly to the email that brought you here, or call to discuss your requirements.</p>
+      </div>
+      <div class="cta-buttons">
+        <div class="btn-cta btn-cta-dark">
+          Reply <span>SAMPLE</span><br>
+          <span style="font-size:11px;color:rgba(255,255,255,0.5);font-weight:400;">5 leads delivered today</span>
+        </div>
+        <div class="btn-cta btn-cta-light">
+          <span>Reply CALL &nbsp;&#x2192;</span>
+          <span class="btn-cta-phone">07300 404403</span>
+          <span class="btn-cta-sub">10 minutes, your choice of time</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <div>
+        <p class="footer-logo">MYGA</p>
+        <p class="footer-tagline">Bond-trigger intelligence for UK surety firms</p>
+      </div>
+      <div class="footer-right">
+        <a href="mailto:retention@mygaretention.com">retention@mygaretention.com</a><br>
+        Company No. 17122829 &nbsp;&#x2014;&nbsp; Data sourced from public LPA planning portals
+      </div>
+    </div>
+
+  </div><!-- /wrapper -->
+</body>
+</html>
